@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vuelve conmigo</title>
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #fff;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            padding: 24px;
+            text-align: center;
+        }
+
+        video {
+            display: block;
+            width: min(100%, 500px);
+            height: auto;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 16px 0 0;
+            font-size: clamp(24px, 5vw, 36px);
+        }
+
+        #audioModal {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff0f3;
+        }
+
+        #audioModal > div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #enableAudioButton {
+            padding: 18px 32px;
+            border: 0;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ff6b81, #e6004c);
+            box-shadow: 0 8px 20px rgb(230 0 76 / 25%);
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #enableAudioButton:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 11px 24px rgb(230 0 76 / 35%);
+        }
+
+        #enableAudioButton:focus-visible {
+            outline: 3px solid #8a0030;
+            outline-offset: 4px;
+        }
+
+        #audioModal[hidden] {
+            display: none;
+        }
+
+        #playbackError {
+            margin: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div id="audioModal" role="dialog" aria-modal="true" aria-label="Activar música">
+        <div>
+            <button id="enableAudioButton" type="button">apreta aqui 😠</button>
+            <p id="playbackError" role="alert" hidden>No se pudo reproducir el video. Inténtalo de nuevo.</p>
+        </div>
+    </div>
+    <main class="container">
+        <video id="mainVideo" playsinline preload="auto">
+            <source src="https://github.com/Baque2005/Organizador/raw/refs/heads/main/nastafilatova101_ssspin.io_1796866474.mp4" type="video/mp4">
+            Tu navegador no admite la reproducción de video.
+        </video>
+        <h1>Vuelve conmigoooo!!!😭</h1>
+    </main>
+    <script>
+        const video = document.getElementById('mainVideo');
+        const audioModal = document.getElementById('audioModal');
+        const playbackError = document.getElementById('playbackError');
+
+        document.getElementById('enableAudioButton').addEventListener('click', () => {
+            video.muted = false;
+            video.currentTime = 0;
+            video.play()
+                .then(() => {
+                    audioModal.hidden = true;
+                })
+                .catch(() => {
+                    playbackError.hidden = false;
+                });
+        });
+
+        video.addEventListener('timeupdate', () => {
+            if (video.currentTime >= 7) {
+                video.currentTime = 0;
+            }
+        });
+    </script>
+</body>
+</html>
