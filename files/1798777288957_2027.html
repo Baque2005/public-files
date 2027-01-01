@@ -1,0 +1,807 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#190d19">
+
+<title>Feliz Año Nuevo, Beatriz</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
+:root {
+  --pink: #f2a6c5;
+  --light: #ffd8e8;
+  --rose: #c86b91;
+  --white: #fff5f8;
+  --muted: #e2cbd5;
+  --background: #190d19;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 25px 15px;
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(circle at top, #54213f 0%, transparent 48%),
+    radial-gradient(circle at bottom right, #47203b, transparent 40%),
+    var(--background);
+
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* =========================
+   FUEGOS ARTIFICIALES
+========================= */
+
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* =========================
+   ESTRELLAS DE FONDO
+========================= */
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  color: var(--light);
+  opacity: 0;
+
+  animation: twinkle 3s infinite ease-in-out;
+
+  text-shadow: 0 0 12px var(--pink);
+}
+
+@keyframes twinkle {
+
+  0%, 100% {
+    opacity: 0;
+    transform: scale(.5);
+  }
+
+  50% {
+    opacity: .8;
+    transform: scale(1.3);
+  }
+
+}
+
+/* =========================
+   TARJETA PRINCIPAL
+========================= */
+
+.card {
+  position: relative;
+  z-index: 2;
+
+  width: min(100%, 680px);
+
+  padding: clamp(35px, 7vw, 68px);
+
+  text-align: center;
+
+  border: 1px solid rgba(242,166,197,.5);
+  border-radius: 22px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(65,31,54,.94),
+    rgba(30,16,32,.95)
+  );
+
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 25px 90px rgba(0,0,0,.5),
+    0 0 45px rgba(242,166,197,.12);
+
+  animation: cardEntrance 1.3s ease both;
+}
+
+.card::before {
+  content: "";
+
+  position: absolute;
+  inset: 9px;
+
+  border: 1px solid rgba(242,166,197,.18);
+  border-radius: 14px;
+
+  pointer-events: none;
+}
+
+@keyframes cardEntrance {
+
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+}
+
+/* =========================
+   ENCABEZADO
+========================= */
+
+.eyebrow {
+  color: var(--pink);
+
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .22em;
+
+  opacity: 0;
+
+  animation: fadeUp 1s .4s forwards;
+}
+
+.sparkle {
+  margin: 28px 0 8px;
+
+  color: var(--light);
+  font-size: 2.2rem;
+
+  animation: sparkle 3s infinite ease-in-out;
+}
+
+@keyframes sparkle {
+
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+    text-shadow: 0 0 10px var(--pink);
+  }
+
+  50% {
+    transform: rotate(20deg) scale(1.25);
+    text-shadow: 0 0 25px var(--light);
+  }
+
+}
+
+.greeting {
+  color: var(--muted);
+
+  letter-spacing: .1em;
+  font-size: 1rem;
+
+  opacity: 0;
+
+  animation: fadeUp 1s .6s forwards;
+}
+
+/* =========================
+   TÍTULO
+========================= */
+
+h1 {
+  margin: 16px 0 20px;
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 10vw, 5.5rem);
+
+  line-height: .98;
+  letter-spacing: -.04em;
+
+  opacity: 0;
+
+  animation: titleEntrance 1.4s .7s forwards;
+}
+
+h1 span {
+  color: var(--pink);
+
+  text-shadow:
+    0 0 25px rgba(242,166,197,.3);
+}
+
+@keyframes titleEntrance {
+
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+}
+
+/* =========================
+   SEPARADOR
+========================= */
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  width: 220px;
+  max-width: 70%;
+
+  margin: 30px auto;
+
+  color: var(--pink);
+
+  opacity: 0;
+
+  animation: fadeUp 1s 1s forwards;
+}
+
+.rule::before,
+.rule::after {
+  content: "";
+
+  height: 1px;
+  flex: 1;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--pink)
+  );
+}
+
+/* =========================
+   APARICIÓN PROGRESIVA
+   DE TODOS LOS PÁRRAFOS
+========================= */
+
+.message {
+  max-width: 510px;
+
+  margin: 0 auto 19px;
+
+  color: var(--muted);
+
+  font-size: clamp(.96rem, 2.5vw, 1.05rem);
+  line-height: 1.85;
+
+  opacity: 0;
+
+  transform: translateY(25px);
+  filter: blur(5px);
+
+  animation: paragraphEntrance 1.2s ease forwards;
+}
+
+/* Primer párrafo */
+
+.message:nth-of-type(1) {
+  animation-delay: 1.2s;
+}
+
+/* Segundo párrafo */
+
+.message:nth-of-type(2) {
+  animation-delay: 2.2s;
+}
+
+/* Tercer párrafo */
+
+.message:nth-of-type(3) {
+  animation-delay: 3.2s;
+}
+
+@keyframes paragraphEntrance {
+
+  0% {
+    opacity: 0;
+    transform: translateY(25px);
+    filter: blur(5px);
+  }
+
+  70% {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+}
+
+.closing {
+  color: var(--white);
+}
+
+/* =========================
+   ANIMACIÓN DE LA TORTA
+========================= */
+
+.cake {
+  display: inline-block;
+
+  animation: cakeBounce 2.5s 2s infinite ease-in-out;
+}
+
+@keyframes cakeBounce {
+
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+
+  30% {
+    transform: translateY(-7px) rotate(-8deg);
+  }
+
+  60% {
+    transform: translateY(0) rotate(7deg);
+  }
+
+}
+
+/* =========================
+   FIRMA FINAL
+========================= */
+
+.signature {
+  margin-top: 32px;
+
+  color: var(--light);
+
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
+
+  opacity: 0;
+
+  animation:
+    fadeUp 1s 4.2s forwards,
+    signatureGlow 3s 5.2s infinite ease-in-out;
+}
+
+@keyframes signatureGlow {
+
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(255,216,232,.2);
+  }
+
+  50% {
+    text-shadow:
+      0 0 12px var(--pink),
+      0 0 25px var(--rose);
+  }
+
+}
+
+/* =========================
+   PIE DE TARJETA
+========================= */
+
+.footer {
+  margin-top: 42px;
+
+  color: var(--pink);
+
+  font-size: .62rem;
+  letter-spacing: .3em;
+
+  opacity: 0;
+
+  animation: fadeUp 1s 4.5s forwards;
+}
+
+/* =========================
+   ANIMACIÓN GENERAL
+========================= */
+
+@keyframes fadeUp {
+
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 480px) {
+
+  .card {
+    padding: 38px 24px;
+  }
+
+  .eyebrow {
+    font-size: .57rem;
+    letter-spacing: .15em;
+  }
+
+  .footer {
+    margin-top: 32px;
+  }
+
+}
+
+/* REDUCCIÓN DE MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ELEMENTOS DEL FONDO -->
+
+<canvas id="fireworks"></canvas>
+
+<div class="stars" id="stars"></div>
+
+<!-- TARJETA -->
+
+<main class="card">
+
+  <div class="eyebrow">
+    UN NUEVO AÑO · NUEVOS RECUERDOS
+  </div>
+
+  <div class="sparkle">✦</div>
+
+  <p class="greeting">
+    Para Beatriz
+  </p>
+
+  <h1>
+    ¡Feliz<br>
+    <span>Año Nuevo!</span>
+  </h1>
+
+  <div class="rule">
+    <span>✧</span>
+  </div>
+
+  <p class="message">
+    Beatriz, quería desearte un año lleno de alegría,
+    salud y momentos lindos. Me alegra haberte conocido,
+    compartir esas charlas y también esos chistes
+    que a veces tiro en la cancha 😅.
+  </p>
+
+  <p class="message">
+    Y pensar que todo empezó gracias a una porción
+    de torta… <span class="cake">🍰</span>
+    Quién diría que algo tan rico iba a ser
+    la excusa para empezar a hablar.
+  </p>
+
+  <p class="message">
+    Ojalá este nuevo año te traiga muchas razones
+    para sonreír, sueños por cumplir y un montón
+    de cosas bonitas.
+  </p>
+
+  <div class="signature">
+    ¡Que tengas un hermoso año! ✨
+  </div>
+
+  <div class="footer">
+    CON CARIÑO · Li 
+  </div>
+
+</main>
+
+<script>
+
+/* =========================
+   ESTRELLAS ANIMADAS
+========================= */
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 35; i++) {
+
+  const star = document.createElement("span");
+
+  star.className = "star";
+  star.textContent = "✦";
+
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+
+  star.style.animationDelay =
+    Math.random() * 4 + "s";
+
+  star.style.fontSize =
+    (8 + Math.random() * 10) + "px";
+
+  stars.appendChild(star);
+}
+
+/* =========================
+   FUEGOS ARTIFICIALES
+========================= */
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let width;
+let height;
+
+let rockets = [];
+let particles = [];
+
+let lastLaunch = 0;
+
+const colors = [
+  "#ff9ecb",
+  "#ffd1e5",
+  "#f47cab",
+  "#e9a8ff",
+  "#fff0f6",
+  "#ff6fae"
+];
+
+/* AJUSTAR TAMAÑO */
+
+function resize() {
+
+  const dpr = Math.min(
+    window.devicePixelRatio || 1,
+    2
+  );
+
+  width = window.innerWidth;
+  height = window.innerHeight;
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+window.addEventListener("resize", resize);
+
+resize();
+
+/* LANZAR COHETE */
+
+function launchRocket() {
+
+  rockets.push({
+
+    x: width * (.12 + Math.random() * .76),
+
+    y: height + 10,
+
+    targetY: height * (
+      .12 + Math.random() * .45
+    ),
+
+    speed: 4 + Math.random() * 2,
+
+    color: colors[
+      Math.floor(Math.random() * colors.length)
+    ]
+
+  });
+
+}
+
+/* EXPLOSIÓN */
+
+function explode(x, y, color) {
+
+  const count = 65;
+
+  for (let i = 0; i < count; i++) {
+
+    const angle = Math.random() * Math.PI * 2;
+
+    const speed = 1 + Math.random() * 4;
+
+    particles.push({
+
+      x: x,
+      y: y,
+
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+
+      life: 65 + Math.random() * 30,
+
+      maxLife: 95,
+
+      radius: 1 + Math.random() * 2,
+
+      color: color
+
+    });
+
+  }
+
+}
+
+/* ANIMACIÓN */
+
+function animate(time) {
+
+  ctx.clearRect(
+    0, 0,
+    width, height
+  );
+
+  // Lanzamientos automáticos
+
+  if (
+    time - lastLaunch >
+    1100 + Math.random() * 900
+  ) {
+
+    launchRocket();
+
+    lastLaunch = time;
+
+  }
+
+  // Movimiento de los cohetes
+
+  rockets = rockets.filter(rocket => {
+
+    rocket.y -= rocket.speed;
+
+    ctx.beginPath();
+
+    ctx.arc(
+      rocket.x,
+      rocket.y,
+      2,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fillStyle = rocket.color;
+
+    ctx.shadowBlur = 15;
+
+    ctx.shadowColor = rocket.color;
+
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+
+    // Explosión al llegar a destino
+
+    if (rocket.y <= rocket.targetY) {
+
+      explode(
+        rocket.x,
+        rocket.y,
+        rocket.color
+      );
+
+      return false;
+
+    }
+
+    return true;
+
+  });
+
+  // Movimiento de las partículas
+
+  particles = particles.filter(
+    particle => particle.life > 0
+  );
+
+  particles.forEach(p => {
+
+    p.x += p.vx;
+
+    p.y += p.vy;
+
+    p.vy += 0.035;
+
+    p.vx *= 0.992;
+
+    p.life--;
+
+    ctx.globalAlpha = Math.max(
+      0,
+      p.life / p.maxLife
+    );
+
+    ctx.beginPath();
+
+    ctx.arc(
+      p.x,
+      p.y,
+      p.radius,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fillStyle = p.color;
+
+    ctx.shadowBlur = 12;
+
+    ctx.shadowColor = p.color;
+
+    ctx.fill();
+
+  });
+
+  ctx.globalAlpha = 1;
+
+  ctx.shadowBlur = 0;
+
+  requestAnimationFrame(animate);
+
+}
+
+/* INICIAR ANIMACIÓN */
+
+if (
+  !window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches
+) {
+
+  requestAnimationFrame(animate);
+
+}
+
+</script>
+
+</body>
+</html>
